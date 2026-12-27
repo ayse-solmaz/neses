@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>neses</title>
+<link rel="stylesheet" href="fontlar.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* açılış: python sunucusu açılırken görünür. */
+  body { display: grid; place-items: center; text-align: center; font-family: "Poppins", "Segoe UI", system-ui, sans-serif; }
+  .kutu { display: grid; justify-items: center; gap: var(--space-4); padding: var(--space-5); }
+  .logo { display: inline-flex; align-items: center; gap: .3em; font: var(--type-title); font-size: 36px; letter-spacing: -0.03em; line-height: 1; color: var(--action-text); }
+  .logo-dalga { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; }
+  .o { width: 40px; height: 40px; border-radius: 50%; color: var(--action-text); background: linear-gradient(currentColor 0 2px, transparent 2px) 0 0 / 100% 5px; }
+  @media (prefers-reduced-motion: no-preference) { .o { animation: kay .5s linear infinite; } }
+  @keyframes kay { to { background-position: 0 5px; } }
+  .hata { display: none; max-width: 340px; }
+  body[data-durum="hata"] .hazir { display: none; }
+  body[data-durum="hata"] .hata { display: grid; gap: var(--space-2); }
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><i></i></div>
+<main class="kutu">
+  <span class="logo" role="img" aria-label="neses"><svg class="logo-dalga" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13v6M10 8v16M16 3v26M22 10v12M28 14v4"/></svg><span>neses</span></span>
+  <div class="hazir" role="status" style="display:grid;justify-items:center;gap:12px">
+    <span class="o" aria-hidden="true"></span>
+    <p class="t-small">stüdyo hazırlanıyor…</p>
+  </div>
+  <div class="hata" role="alert">
+    <p class="t-card">stüdyo açılmadı.</p>
+    <p class="t-small">neses'i kapatıp yeniden aç. tekrarlarsa bilgisayarı yeniden başlatmayı dene.</p>
+  </div>
+</main>
+</body>
+</html>

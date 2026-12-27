@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "ana pencere yalnız temel izinleri kullanır; sunucu rust tarafından başlatılır",
+  "windows": ["ana"],
+  "permissions": ["core:default"]
+}

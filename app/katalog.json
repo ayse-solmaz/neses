@@ -1,0 +1,73 @@
+[
+  {
+    "id": "piper-dfki",
+    "tur": "ses",
+    "ad": "piper · dfki",
+    "aciklama": "her bilgisayarda anında çalışan türkçe ses",
+    "motor": "piper",
+    "hf": "rhasspy/piper-voices",
+    "dosyalar": ["tr/tr_TR/dfki/medium/tr_TR-dfki-medium.onnx", "tr/tr_TR/dfki/medium/tr_TR-dfki-medium.onnx.json"],
+    "ornek": "tr/tr_TR/dfki/medium/samples/speaker_0.mp3",
+    "lisans": "CC BY-NC-SA 4.0",
+    "ticari": false,
+    "klon": false,
+    "gereksinim": {"bellek": 2, "kart": false}
+  },
+  {
+    "id": "freya-small",
+    "tur": "ses",
+    "ad": "freya · small",
+    "aciklama": "daha doğal türkçe, tek ses",
+    "motor": "freya",
+    "hf": "freyavoice/freya-tts-small",
+    "dosyalar": ["config.json", "model.safetensors"],
+    "lisans": "Apache-2.0",
+    "ticari": true,
+    "klon": false,
+    "gereksinim": {"bellek": 4, "kart": true}
+  },
+  {
+    "id": "chatterbox-mtl",
+    "tur": "ses",
+    "ad": "chatterbox · çok dilli",
+    "aciklama": "en doğal türkçe ses. kendi sesini de klonlar",
+    "motor": "chatterbox",
+    "hf": "ResembleAI/chatterbox",
+    "dosyalar": ["ve.pt", "t3_mtl23ls_v2.safetensors", "s3gen.pt", "grapheme_mtl_merged_expanded_v1.json", "conds.pt", "Cangjie5_TC.json"],
+    "lisans": "MIT",
+    "ticari": true,
+    "klon": true,
+    "gereksinim": {"bellek": 8, "kart": true}
+  },
+  {
+    "id": "xtts-v2",
+    "tur": "ses",
+    "ad": "xtts v2",
+    "aciklama": "6 saniyelik kayıttan sesini klonlar",
+    "motor": "xtts",
+    "hf": "coqui/XTTS-v2",
+    "dosyalar": ["config.json", "model.pth", "dvae.pth", "mel_stats.pth", "speakers_xtts.pth", "vocab.json"],
+    "lisans": "CPML",
+    "ticari": false,
+    "klon": true,
+    "gereksinim": {"bellek": 8, "kart": true}
+  },
+  {
+    "id": "qwen3.5-4b",
+    "tur": "dil",
+    "ad": "qwen 3.5 · 4b",
+    "aciklama": "sohbetle düzeltme için önerilen",
+    "ollama": "qwen3.5:4b",
+    "boyut": 3300000000,
+    "gereksinim": {"bellek": 8, "kart": false}
+  },
+  {
+    "id": "qwen2.5-3b",
+    "tur": "dil",
+    "ad": "qwen 2.5 · 3b",
+    "aciklama": "daha hafif, eski bilgisayarlar için",
+    "ollama": "qwen2.5:3b",
+    "boyut": 1900000000,
+    "gereksinim": {"bellek": 6, "kart": false}
+  }
+]

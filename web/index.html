@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="tr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>neses</title>
+<link rel="stylesheet" href="fontlar.css">  <!-- poppins uygulamanın içinde: internetsiz de çalışsın -->
+<link rel="stylesheet" href="tema/tokens.css">
+<link rel="stylesheet" href="tema/components.css">
+<link rel="stylesheet" href="tema/gorseller.css">
+<link rel="stylesheet" href="tema/sablonlar.css">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><i></i></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ik-oynat" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
+  <symbol id="ik-durdur" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="ik-indir" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="ik-gonder" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="ik-ayar" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="ik-yeni" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="ik-kapat" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="ik-tamam" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="ik-pc" viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M2.5 18.5h19"/></symbol>
+  <symbol id="ik-sohbet" viewBox="0 0 24 24"><path d="M5 5.5h14a1.5 1.5 0 011.5 1.5v8.5A1.5 1.5 0 0119 17h-7l-4.5 3.5V17H5a1.5 1.5 0 01-1.5-1.5V7A1.5 1.5 0 015 5.5z"/></symbol>
+  <symbol id="ik-kopyala" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 00-1.5-1.5H6A1.5 1.5 0 004.5 6v8A1.5 1.5 0 006 15.5h2.5"/></symbol>
+  <symbol id="ik-dalga" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></symbol>
+</svg>
+
+<!-- giriş: ilk açılışta bilgisayarı tanır, ollama'yı denetler, ilk sesi indirtir -->
+<section class="giris-ekran" id="giris" aria-labelledby="giris-baslik" hidden>
+  <div class="giris-kapak" aria-hidden="true"></div>
+  <div class="giris-icerik">
+    <span class="logo" role="img" aria-label="neses"><svg class="logo-dalga" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13v6M10 8v16M16 3v26M22 10v12M28 14v4"/></svg><span>neses</span></span>
+    <h1 class="t-title" id="giris-baslik">sesini kendi bilgisayarında üret.</h1>
+    <p class="t-body">kredi yok, sınır yok. modeller bir kez iner, sonra internetsiz çalışır.</p>
+
+    <ol class="glass adimlar" id="adimlar">
+      <li class="adim" id="adim-pc"><span class="karo hafif"><svg class="ik"><use href="#ik-pc"/></svg></span><div><p class="t-card">bilgisayarın</p><p class="t-small" data-yazi><span class="skeleton cubuk"></span></p></div><span data-sag></span></li>
+      <li class="adim" id="adim-ses"><span class="karo hafif"><svg class="ik"><use href="#ik-dalga"/></svg></span><div><p class="t-card">ilk ses</p><p class="t-small" data-yazi><span class="skeleton cubuk"></span></p></div><span data-sag></span></li>
+      <li class="adim" id="adim-dil"><span class="karo hafif"><svg class="ik"><use href="#ik-sohbet"/></svg></span><div><p class="t-card">sohbet modeli</p><p class="t-small" data-yazi><span class="skeleton cubuk"></span></p></div><span data-sag></span></li>
+    </ol>
+
+    <button class="btn btn-primary" type="button" id="basla" disabled aria-busy="true">bakılıyor…</button>
+    <button class="btn btn-ghost btn-sm" type="button" id="gec" hidden>şimdilik geç, sonra indiririm</button>
+  </div>
+</section>
+
+<main class="studyo" id="uygulama">
+  <aside class="glass yan" id="yan" aria-label="ses ayarları">
+    <div class="yan-ust">
+      <span class="logo logo-kucuk" role="img" aria-label="neses"><svg class="logo-dalga" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13v6M10 8v16M16 3v26M22 10v12M28 14v4"/></svg><span>neses</span></span>
+      <button class="yuvarlak yalniz-tel" type="button" id="yan-kapat" aria-label="ayarları kapat"><svg class="ik"><use href="#ik-kapat"/></svg></button>
+    </div>
+
+    <section class="bolum">
+      <p class="t-label">ses</p>
+      <div class="picks sesler" id="sesler" role="radiogroup" aria-label="ses seçimi"></div>
+      <p class="t-small" id="ses-bos" hidden>henüz ses yok. <button class="baglanti" type="button" data-git="magaza">bir ses indir</button></p>
+    </section>
+
+    <section class="bolum">
+      <div class="row"><p class="t-label">hız</p><p class="t-label t-num" id="hiz-deger">1.0×</p></div>
+      <input class="kaydirici" id="hiz" type="range" min="0.6" max="1.6" step="0.05" value="1" aria-label="konuşma hızı">
+    </section>
+
+    <div class="bolum model">
+      <label class="t-label" for="model">sohbet modeli</label>
+      <select id="model"></select>
+      <p class="t-small" id="kaynak"><span data-ad></span> <button class="baglanti" type="button" id="llm-ac">değiştir</button></p>
+    </div>
+
+    <button class="btn btn-secondary btn-sm" type="button" id="klon-ac">kendi sesimi ekle</button>
+    <button class="btn btn-ghost btn-sm" type="button" id="bagla-ac">başka uygulamalardan kullan</button>
+
+    <section class="bolum gecmis-bolum">
+      <p class="t-label">son sesler</p>
+      <div class="rows" id="gecmis"></div>
+    </section>
+  </aside>
+
+  <div class="sag">
+    <header class="ust">
+      <button class="yuvarlak yalniz-tel" type="button" id="yan-ac" aria-label="ses ayarları"><svg class="ik"><use href="#ik-ayar"/></svg></button>
+      <nav class="sekmeler" role="tablist" aria-label="bölümler">
+        <button type="button" role="tab" id="t-studyo" aria-selected="true" aria-controls="v-studyo" data-git="studyo">stüdyo</button>
+        <button type="button" role="tab" id="t-magaza" aria-selected="false" aria-controls="v-magaza" data-git="magaza">modeller</button>
+      </nav>
+      <button class="yuvarlak" type="button" id="yeni" aria-label="yeni sohbet"><svg class="ik"><use href="#ik-yeni"/></svg></button>
+    </header>
+
+    <p class="notice notice-danger" id="uyari" role="alert" hidden></p>
+
+    <!-- stüdyo -->
+    <section class="alan" id="v-studyo" role="tabpanel" aria-labelledby="t-studyo">
+      <div class="sohbet-log chat" id="log" role="log" aria-live="polite">
+        <div class="empty karsilama" id="bos">
+          <p class="t-title">ne seslendirelim?</p>
+          <p class="t-body">metni yaz ya da ne istediğini anlat, sesi burada dinle.</p>
+        </div>
+      </div>
+
+      <div class="oneri" id="oneri">
+        <button type="button">videom için kısa bir giriş yaz ve seslendir</button>
+        <button type="button">“herkese merhaba, bugün yeni bir şey deniyoruz.” cümlesini seslendir</button>
+      </div>
+
+      <form class="yaz" id="form">
+        <textarea id="girdi" rows="1" aria-label="mesaj" placeholder="seslendirilecek metni ya da isteğini yaz"></textarea>
+        <button class="gonder" type="submit" aria-label="gönder"><svg class="ik"><use href="#ik-gonder"/></svg></button>
+      </form>
+    </section>
+
+    <!-- modeller -->
+    <section class="alan magaza" id="v-magaza" role="tabpanel" aria-labelledby="t-magaza" hidden>
+      <div class="magaza-kaydir">
+        <header class="magaza-ust">
+          <h1 class="t-section">modeller</h1>
+          <p class="t-small" id="makine"></p>
+        </header>
+        <p class="notice" id="ollama-yok" hidden>sohbet modelleri için ollama gerekiyor. <a href="https://ollama.com/download" target="_blank" rel="noopener">ollama'yı indir</a>, kurunca bu sayfayı yenile.</p>
+        <p class="notice notice-danger" id="magaza-hata" role="alert" hidden></p>
+
+        <section class="bolum">
+          <p class="t-label">sesler</p>
+          <div class="kartlar" id="k-ses"></div>
+        </section>
+        <section class="bolum">
+          <p class="t-label">sohbet modelleri</p>
+          <div class="kartlar" id="k-dil"></div>
+        </section>
+
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog class="sheet" id="ses-ekle" aria-labelledby="ses-ekle-baslik">
+  <form class="stack" id="ozel-form">
+    <div class="row"><h2 class="t-section" id="ses-ekle-baslik">listede olmayan bir ses ekle</h2><button class="yuvarlak" type="button" id="ses-ekle-kapat" aria-label="kapat"><svg class="ik"><use href="#ik-kapat"/></svg></button></div>
+    <p class="t-body">hugging face'te beğendiğin bir ses modelinin sayfasını aç, adresini buraya yapıştır. neses onu listene ekler, sonra tek dokunuşla indirirsin.</p>
+    <label class="field">sayfanın adresi <input name="adres" required maxlength="200" placeholder="https://huggingface.co/kullanici/model" autocomplete="off" spellcheck="false"></label>
+    <p class="t-small">piper biçimindeki türkçe sesler hemen çalışır. diğerleri, kendi ses motoru kurulunca çalışır.</p>
+    <p class="t-small" id="ozel-hata" role="alert"></p>
+    <button class="btn btn-primary" type="submit">listeye ekle</button>
+  </form>
+</dialog>
+
+<dialog class="sheet" id="klon">
+  <form class="stack" id="klon-form" method="dialog">
+    <div class="row"><h2 class="t-section">kendi sesini ekle</h2><button class="yuvarlak" type="button" id="klon-kapat" aria-label="kapat"><svg class="ik"><use href="#ik-kapat"/></svg></button></div>
+    <p class="t-body">6 ile 20 saniye arası, sessiz bir odada, net konuştuğun bir kayıt yükle. klon için modeller sayfasından chatterbox'ı indir.</p>
+    <label class="field">sesin adı <input name="ad" required maxlength="32" placeholder="örn. benim sesim"></label>
+    <label class="field">kayıt <input name="dosya" type="file" accept=".wav,.mp3,.flac" required></label>
+    <p class="t-small" id="klon-hata" role="alert"></p>
+    <button class="btn btn-primary" type="submit" id="klon-gonder">sesi ekle</button>
+  </form>
+</dialog>
+
+<dialog class="sheet" id="llm" aria-labelledby="llm-baslik">
+  <form class="stack" id="llm-form">
+    <div class="row"><h2 class="t-section" id="llm-baslik">sohbet modeli nereden gelsin?</h2><button class="yuvarlak" type="button" id="llm-kapat" aria-label="kapat"><svg class="ik"><use href="#ik-kapat"/></svg></button></div>
+    <div class="picks" role="radiogroup" aria-label="kaynak">
+      <button class="pick" type="button" role="radio" data-tur="otomatik" aria-checked="true">kendisi bulsun</button>
+      <button class="pick" type="button" role="radio" data-tur="openai" aria-checked="false">adresini ben yazayım</button>
+    </div>
+    <p class="t-body" data-acik="otomatik">neses önce ollama'ya, sonra lm studio, jan ve llama.cpp'ye bakar. hangisi açıksa onu kullanır.</p>
+    <div class="stack" data-acik="openai" hidden>
+      <p class="t-body">openai uyumlu bir sunucunun adresini yaz. bu bilgisayardaki bir program için http, internetteki bir servis için https adresi olur.</p>
+      <label class="field">adres <input name="adres" maxlength="300" placeholder="http://127.0.0.1:1234/v1" autocomplete="off" spellcheck="false"></label>
+      <label class="field">anahtar, gerekiyorsa <input name="anahtar" type="password" maxlength="500" autocomplete="off" spellcheck="false"></label>
+      <p class="t-small" id="llm-anahtar-not" hidden>kayıtlı bir anahtar var. değiştirmeyeceksen boş bırak.</p>
+    </div>
+    <p class="t-small" id="llm-hata" role="alert"></p>
+    <button class="btn btn-primary" type="submit">kaydet ve dene</button>
+  </form>
+</dialog>
+
+<dialog class="sheet" id="bagla" aria-labelledby="bagla-baslik">
+  <div class="stack">
+    <div class="row"><h2 class="t-section" id="bagla-baslik">başka uygulamalardan kullan</h2><button class="yuvarlak" type="button" id="bagla-kapat" aria-label="kapat"><svg class="ik"><use href="#ik-kapat"/></svg></button></div>
+    <p class="t-body">claude code, cursor gibi agent'lar neses'in seslerini doğrudan kullanabilir. neses açık olduğu sürece çalışır, sesler bu bilgisayardan çıkmaz.</p>
+    <div class="stack kod-blok">
+      <p class="t-label">claude code'a ekle</p>
+      <div class="kod"><code id="bagla-mcp"></code><button class="yuvarlak mini" type="button" data-kopyala="bagla-mcp" aria-label="komutu kopyala"><svg class="ik"><use href="#ik-kopyala"/></svg></button></div>
+      <p class="t-small">cursor, cline ve diğerlerinde mcp sunucusu adresi olarak <code id="bagla-mcp-adres"></code> yaz.</p>
+    </div>
+    <div class="stack kod-blok">
+      <p class="t-label">openai uyumlu araçlar</p>
+      <div class="kod"><code id="bagla-openai"></code><button class="yuvarlak mini" type="button" data-kopyala="bagla-openai" aria-label="adresi kopyala"><svg class="ik"><use href="#ik-kopyala"/></svg></button></div>
+      <p class="t-small">open webui, sillytavern gibi araçlarda ses (tts) adresi olarak kullan. anahtar istenirse herhangi bir şey yaz.</p>
+    </div>
+  </div>
+</dialog>
+
+<script src="uygulama.js"></script>
+<script src="magaza.js"></script>
+</body>
+</html>
